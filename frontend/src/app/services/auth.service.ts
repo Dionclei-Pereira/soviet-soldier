@@ -13,6 +13,7 @@ import { ILoginResponse } from '../interfaces/login-response.interface';
 export class AuthService {
 
   token: string | null = null;
+  username: string | null = null;
 
   constructor(private readonly http: HttpClient, private readonly router: Router) {}
 
@@ -25,17 +26,23 @@ export class AuthService {
       .pipe(
         tap(response => {
           this.token = response.token;
+          this.username = credentials.username;
         })
       );
   }
 
   logout(): void {
     this.token = null;
+    this.username = null;
     this.router.navigate(['/auth']);
   }
 
   getToken(): string | null {
     return this.token;
+  }
+
+  getUsername(): string | null {
+    return this.username;
   }
 
   isLoggedIn(): Observable<boolean> {

@@ -9,6 +9,8 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { IndexComponent } from './home/index/index.component';
 import { FormErrorsComponent } from './auth/form-errors/form-errors.component';
 import { DirectivesModule } from '../directives/directives.module';
+import { LobbyComponent } from './game/lobby/lobby.component';
+import { RoomComponent } from './game/room/room.component';
 
 @NgModule({
   declarations: [
@@ -16,7 +18,9 @@ import { DirectivesModule } from '../directives/directives.module';
     AuthRegisterComponent,
     OptionsComponent,
     IndexComponent,
-    FormErrorsComponent
+    FormErrorsComponent,
+    LobbyComponent,
+    RoomComponent
   ],
   imports: [
     CommonModule,

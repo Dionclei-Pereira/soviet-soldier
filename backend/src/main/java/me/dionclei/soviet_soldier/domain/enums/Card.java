@@ -4,7 +4,7 @@ public enum Card {
     // Hearts
     H_4(1, Suit.HEARTS), H_5(2, Suit.HEARTS), H_6(3, Suit.HEARTS),
     H_7(4, Suit.HEARTS), H_Q(5, Suit.HEARTS), H_J(6, Suit.HEARTS),
-    H_K(7, Suit.HEARTS), H_A(8, Suit.HEARTS), O_2(9, Suit.HEARTS), H_3(10, Suit.HEARTS),
+    H_K(7, Suit.HEARTS), H_A(8, Suit.HEARTS), H_2(9, Suit.HEARTS), H_3(10, Suit.HEARTS),
 
     // Clubs
     C_4(1, Suit.CLUBS), C_5(2, Suit.CLUBS), C_6(3, Suit.CLUBS),

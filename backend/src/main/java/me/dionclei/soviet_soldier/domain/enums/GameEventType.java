@@ -5,7 +5,10 @@ public enum GameEventType {
     LEAVE,
     START,
     PLAY,
+    TIMEOUT,
     TRUCO,
+    TRUCO_ACCEPTED,
+    TRUCO_DECLINED,
     END,
     FINISH
 

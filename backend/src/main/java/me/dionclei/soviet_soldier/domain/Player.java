@@ -31,6 +31,7 @@ public class Player {
     public PlayerResponse toDTO() {
         return new PlayerResponse(
                 this.id,
+                this.username,
                 this.name,
                 this.points,
                 this.cards.size()

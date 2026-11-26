@@ -1,3 +1,7 @@
-<p>index.component works!</p>
-
-Token: {{ token() }}
+<div class="container text-center mt-5">
+  <h1>{{ 'WELCOME' | translate }}{{ username ? ', ' + username : '' }}!</h1>
+  <div class="mt-4">
+    <button class="btn btn-dark me-2" (click)="goToLobby()">{{ 'PLAY' | translate }}</button>
+    <button class="btn btn-outline-dark" (click)="logout()">{{ 'LOGOUT' | translate }}</button>
+  </div>
+</div>

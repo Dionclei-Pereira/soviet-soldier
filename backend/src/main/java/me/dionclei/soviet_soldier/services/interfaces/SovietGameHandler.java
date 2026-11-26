@@ -13,6 +13,8 @@ import java.util.List;
 public interface SovietGameHandler {
 
     Mono<GameResponse> createGame(String owner);
+    Flux<GameResponse> listGames();
+    Mono<GameResponse> getGame(String gameId, String username);
     Mono<GameResponse> addPlayer(String gameId, User user);
     Mono<GameResponse> addPlayer(String gameId, String username);
     Mono<Void> removePlayer(String gameId, String username);
@@ -21,6 +23,9 @@ public interface SovietGameHandler {
     Mono<Void> startGameLoop(String gameId, Game game);
     Mono<Void> stopGameLoop(String gameId);
     Mono<Void> startGame(String gameId, String username);
-    Mono<Void> playCard(String gameId, String userId, Integer cardIndex);
+    Mono<Void> playCard(String gameId, String username, Integer cardIndex);
+    Mono<Void> callTruco(String gameId, String username);
+    Mono<Void> acceptTruco(String gameId, String username);
+    Mono<Void> declineTruco(String gameId, String username);
     Mono<List<Card>> getCards(String gameId, String username);
 }

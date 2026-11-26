@@ -1,0 +1,96 @@
+@if (game(); as game) {
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>{{ 'ROOM' | translate }} #{{ game.gameId }}</h2>
+      <div class="d-flex align-items-center">
+        <span class="badge bg-dark me-3">{{ 'ROUND_VALUE' | translate }}: {{ game.round }}</span>
+        @if (game.isTruco) {
+          <span class="badge bg-danger me-3">{{ 'TRUCO' | translate }} x2</span>
+        }
+        @if (game.status !== 'WAITING' && game.status !== 'FINISHED') {
+          <span class="badge bg-secondary me-3">{{ game.time }}s</span>
+        }
+        <button class="btn btn-outline-danger" (click)="leave()">{{ 'LEAVE' | translate }}</button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="text-danger">{{ error() | translate }}</p>
+    }
+
+    <div class="table-area row text-center mb-4">
+      @for (player of game.players; track player.id) {
+        <div class="col-3">
+          <div class="player-card p-2" [class.current]="game.currentPlayerIndex === $index">
+            <div class="fw-bold text-truncate">{{ player.name }}</div>
+            <small class="d-block text-muted">{{ player.username }}</small>
+            <div class="fs-4">{{ player.points }}</div>
+            @if (playedCard(player.username); as card) {
+              <div class="played-card" [class.red]="card.red">{{ card.rank }}{{ card.suit }}</div>
+            } @else {
+              <div class="text-muted">
+                @for (back of cardBacks(player.cardsQuantity); track $index) {
+                  <span class="card-back"></span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (game.status === 'WAITING') {
+      <div class="text-center mb-4">
+        <p>{{ 'WAITING_PLAYERS' | translate }} ({{ game.players.length }}/4)</p>
+        @if (canStart()) {
+          <button class="btn btn-dark" (click)="startGame()">{{ 'START' | translate }}</button>
+        } @else if (game.owner === username) {
+          <p class="text-muted">{{ 'NEED_PLAYERS' | translate }}</p>
+        }
+      </div>
+    }
+
+    @if (game.status === 'TRUCO') {
+      <div class="text-center mb-4">
+        <p class="fw-bold">{{ 'TRUCO_REQUESTED' | translate }} ({{ game.players[game.trucoCallerIndex].name }})</p>
+        @if (isTrucoPendingForMe()) {
+          <button class="btn btn-success me-2" (click)="acceptTruco()">{{ 'ACCEPT' | translate }}</button>
+          <button class="btn btn-danger" (click)="declineTruco()">{{ 'DECLINE' | translate }}</button>
+        } @else {
+          <p class="text-muted">{{ 'WAITING_RESPONSE' | translate }}</p>
+        }
+      </div>
+    }
+
+    @if (game.status === 'FINISHED') {
+      <div class="text-center mb-4">
+        <h3 class="text-success">{{ 'WINNER' | translate }}: {{ winnerPlayer()?.name }}</h3>
+        <button class="btn btn-dark" (click)="leave()">{{ 'BACK_TO_LOBBY' | translate }}</button>
+      </div>
+    }
+
+    @if (game.status !== 'WAITING' && game.status !== 'FINISHED') {
+      <div class="text-center">
+        @if (isMyTurn()) {
+          <div class="mb-3">
+            <button class="btn btn-warning" (click)="callTruco()" [disabled]="!canCallTruco()">{{ 'CALL_TRUCO' | translate }}</button>
+          </div>
+        }
+        @if (isMyTurn()) {
+          <p class="fw-bold">{{ 'YOUR_TURN' | translate }}</p>
+        } @else {
+          <p class="text-muted">{{ 'WAITING_TURN' | translate }}</p>
+        }
+        <div class="d-flex justify-content-center gap-3">
+          @for (card of cards(); track card; let i = $index) {
+            <button class="hand-card" [class.red]="parseCard(card).red"
+                    [disabled]="!isMyTurn()" (click)="play(i)">
+              <span class="fs-3">{{ parseCard(card).rank }}</span>
+              <span class="fs-2">{{ parseCard(card).suit }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

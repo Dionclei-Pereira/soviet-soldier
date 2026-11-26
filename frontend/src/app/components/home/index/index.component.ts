@@ -1,4 +1,5 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -7,12 +8,17 @@ import { AuthService } from '../../../services/auth.service';
   templateUrl: './index.component.html',
   styleUrl: './index.component.scss',
 })
-export class IndexComponent implements OnInit {
-  token = signal<string | null>(null);
+export class IndexComponent {
+  username = inject(AuthService).getUsername();
 
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
-  ngOnInit(): void {
-    this.token.set(this.authService.getToken());
+  goToLobby(): void {
+    this.router.navigate(['/game/lobby']);
+  }
+
+  logout(): void {
+    this.authService.logout();
   }
 }

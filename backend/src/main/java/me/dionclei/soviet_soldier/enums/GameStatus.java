@@ -4,6 +4,7 @@ public enum GameStatus {
     WAITING,
     ROUND_START,
     PLAYER_TURN,
+    TRUCO,
     ROUND_END,
     FINISHED
 }
